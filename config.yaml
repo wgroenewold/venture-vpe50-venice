@@ -1,0 +1,98 @@
+board: fluidnc-bob-v1.1
+name: Venture VPE50 Venice
+
+stepping:
+  engine: I2S_STATIC
+  idle_ms: 255
+  dir_delay_us: 1
+  pulse_us: 2
+  disable_delay_us: 0
+
+axes:
+  x:
+    steps_per_mm: 100.0         # Ajust after calibration
+    max_rate: 2000.0
+    acceleration: 50.0
+    homing:
+      cycle: 0
+      positive_direction: false
+    motor0:
+      driver: tb6600
+      step_pin: gpio.21         # stepx
+      direction_pin: gpio.17    # dirx
+      enable_pin: gpio.13       # shared gpio
+      invert_step: false
+      invert_dir: false
+      invert_enable: true
+
+  y:
+    steps_per_mm: 100.0
+    max_rate: 2000.0
+    acceleration: 50.0
+    homing:
+      cycle: 0
+      positive_direction: false
+    motor0:
+      driver: tb6600
+      step_pin: gpio.16         # stepy
+      direction_pin: gpio.25    # diry
+      enable_pin: gpio.13
+      invert_step: false
+      invert_dir: false
+      invert_enable: true
+
+  z:
+    steps_per_mm: 400.0
+    max_rate: 500.0
+    acceleration: 30.0
+    homing:
+      cycle: 0
+      positive_direction: false
+    motor0:
+      driver: tb6600
+      step_pin: gpio.26         # stepz
+      direction_pin: gpio.27    # dirz = pin 25
+      enable_pin: gpio.13
+      invert_step: false
+      invert_dir: false
+      invert_enable: true
+
+endstops:
+  x:
+    limit_pin: gpio.36    # limit X 
+    invert: false
+  y:
+    limit_pin: gpio.39    # limit Y 
+    invert: false
+  z:
+    limit_pin: gpio.34    # limit Z 
+    invert: false
+
+control:
+  reset: gpio.32          # hold
+  feed_hold: gpio.32
+  cycle_start: gpio.33    # probe
+  safety_door: gpio.35    # door
+
+probe:
+  pin: gpio.33
+  invert: false
+
+coolant:
+  mist_pin: gpio.19       # mist
+  flood_pin: gpio.18      # flood
+
+spindle:
+  pwm_hz: 5000
+  output_pin: gpio.4      # spindle_pwm
+  direction_pin: gpio.5   # spindle_dir
+
+uart:
+  txd_pin: gpio.1
+  rxd_pin: gpio.3
+  baud: 115200
+
+webui:
+  enabled: true
+  ssid: "venture-vpe50-venice"
+  password: "12345678"
